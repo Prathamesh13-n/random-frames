@@ -758,3 +758,12 @@ dialog button {
     animation: none !important;
   }
 }
+
+@media (max-width: 750px) and (min-height: 720px) {
+  .hero .copy {
+    transform: translateY(-9svh);
+  }
+  .hero .primary {
+    margin-top: 18px;
+  }
+}

@@ -10,17 +10,19 @@ export const date = (p) =>
       })
     : "Undated";
 export function Pic({ p, big = false }) {
+  const full = typeof p.asset === "string" ? "/" + p.asset + ".webp" : "/" + p.asset + "-1920.webp";
+  const width = typeof p.asset === "string" ? p.dims[0] : 1920;
   return (
     <img
       loading={big ? "eager" : "lazy"}
       width={p.dims[0]}
       height={p.dims[1]}
       alt={p.title + " — " + p.description}
-      src={p.url || "/" + p.asset + "-1920.webp"}
+      src={p.url || full}
       srcSet={
         p.url
           ? undefined
-          : "/" + p.asset + "-640.webp 640w, /" + p.asset + "-1920.webp 1920w"
+          : "/" + p.asset + "-640.webp 640w, " + full + " " + width + "w"
       }
       sizes={big ? "100vw" : "(max-width:700px) 95vw, 40vw"}
       onError={(e) => {

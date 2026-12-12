@@ -1,0 +1,52 @@
+[
+  {
+    "asset": "beyond-4",
+    "title": "Through the palms",
+    "description": "A dome framed by two rows of palms.",
+    "tags": "Beyond the Code, architecture, palms, garden",
+    "dims": [
+      1200,
+      1600
+    ]
+  },
+  {
+    "asset": "beyond-3",
+    "title": "A little flame",
+    "description": "A clay lamp burns close to the ground.",
+    "tags": "Beyond the Code, diya, lamp, flame",
+    "dims": [
+      1200,
+      1600
+    ]
+  },
+  {
+    "asset": "beyond-5",
+    "title": "On the way home",
+    "description": "A strip of orange sky under the branches.",
+    "tags": "Beyond the Code, trees, sunset, street",
+    "dims": [
+      1200,
+      1600
+    ]
+  },
+  {
+    "asset": "beyond-0",
+    "title": "Field notes",
+    "description": "Sunlight catches the leaves at the edge of the field.",
+    "tags": "Beyond the Code, farm, nature, green",
+    "dims": [
+      900,
+      1600
+    ]
+  },
+  {
+    "asset": "beyond-1",
+    "title": "Down the row",
+    "description": "Looking along a narrow row of plants under a clear sky.",
+    "tags": "Beyond the Code, field, plants, nature",
+    "dims": [
+      900,
+      1600
+    ]
+  }
+]
