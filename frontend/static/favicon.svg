@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Random Frames</title>
+  <rect width="32" height="32" rx="7" fill="#141413"/>
+  <path d="M11 4H7a3 3 0 0 0-3 3v4m17-7h4a3 3 0 0 1 3 3v4M4 21v4a3 3 0 0 0 3 3h4m10 0h4a3 3 0 0 0 3-3v-4"
+        fill="none" stroke="#f1eee6" stroke-width="3" stroke-linecap="round"/>
+  <g transform="translate(16 16)">
+    <circle r="8" fill="#ee8650"/>
+    <path fill="#141413" stroke="#141413" stroke-width=".85"
+          d="M0-3.2 2.77-1.6V1.6L0 3.2-2.77 1.6V-1.6Z
+             M0-3.2 6-6.66M2.77-1.6 8.77 1.86M2.77 1.6V8.53
+             M0 3.2-6 6.66M-2.77 1.6-8.77-1.86M-2.77-1.6V-8.53"/>
+  </g>
+</svg>

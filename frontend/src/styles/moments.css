@@ -1,0 +1,125 @@
+.weekly {
+  background: var(--panel);
+  padding-block: clamp(36px, 5vw, 96px);
+}
+.weekly-heading,
+.week-picker,
+.week-print span,
+.week-open {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.weekly-heading {
+  flex-wrap: wrap;
+  margin-bottom: clamp(20px, 2.7vw, 48px);
+}
+.week-picker small {
+  color: var(--fg);
+  text-align: center;
+}
+.week-picker button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  width: 42px;
+  height: 42px;
+}
+.week-prints {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(20%, 1fr));
+  gap: clamp(12px, 2vw, 32px);
+  align-items: start;
+}
+.week-print {
+  min-width: 0;
+  text-align: left;
+  padding: clamp(7px, 0.75vw, 14px);
+  padding-bottom: 16px;
+  color: #211d19;
+  background: #eee9df;
+  transition: transform 0.25s;
+}
+.week-print img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+}
+.week-print:only-child img {
+  aspect-ratio: 2/1;
+  max-height: 55svh;
+  object-fit: contain;
+  background: #181716;
+}
+.week-print:first-child:nth-last-child(2) img,
+.week-print:first-child:nth-last-child(2) ~ button img {
+  aspect-ratio: 5/4;
+}
+.week-print span {
+  margin: 10px 3px 4px;
+  color: #a24627;
+}
+.week-print small {
+  color: #74624e;
+  letter-spacing: 0.08em;
+  font-size: 10px;
+}
+.week-print strong {
+  display: block;
+  margin: 0 3px;
+  color: #211d19;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font:
+    italic 500 clamp(17px, 1.65vw, 32px)/1.35 "Playfair Display",
+    serif;
+}
+.week-open {
+  width: fit-content;
+  margin: 24px auto 0;
+  min-height: 40px;
+  border-bottom: 1px solid var(--line);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .week-print:hover {
+    transform: translateY(-5px);
+  }
+}
+@media (max-width: 750px) {
+  .weekly {
+    padding-inline: clamp(12px, 4vw, 26px);
+  }
+  .weekly-heading {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+  .weekly-heading h2 {
+    font-size: clamp(26px, 8vw, 40px);
+  }
+  .week-prints {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .week-print:only-child {
+    grid-column: 1/-1;
+  }
+  .week-print:only-child img {
+    aspect-ratio: 4/3;
+  }
+  .week-print {
+    padding: 6px 6px 10px;
+  }
+  .week-print span {
+    margin-top: 7px;
+  }
+  .week-print strong {
+    font-size: 16px;
+  }
+  .week-open {
+    margin-top: 15px;
+  }
+}

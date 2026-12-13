@@ -4,3 +4,10 @@ raw
 
 
 .vite/
+.env
+.env.*
+!.env.example
+.vercel/
+supabase/.temp/
+frontend/public/*.webp
+frontend/src/data/beyond.json

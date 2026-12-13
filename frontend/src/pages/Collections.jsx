@@ -9,12 +9,19 @@ export default function Collections({ preview }) {
       <Heading to={preview && "/collections"} label="View all">
         {preview ? "Featured Collections" : "Collections"}
       </Heading>
+      {!collections.length && (
+        <Link to="/studio/collections">Create your first collection</Link>
+      )}
       <div className="albums">
         {collections.slice(0, preview ? 3 : undefined).map((c) => {
           const list = visible.filter((p) => p.album === c.id);
           return (
             <Link className="album" key={c.id} to={"/collections/" + c.id}>
-              {list.length > 0 && <Pic p={list[0]} />}
+              {list.length > 0 && (
+                <Pic
+                  p={list.find((p) => p.id === c.cover_photo_id) || list[0]}
+                />
+              )}
               <div>
                 <small>{list.length} frames</small>
                 <h3>{c.name}</h3>

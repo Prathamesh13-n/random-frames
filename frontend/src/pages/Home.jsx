@@ -1,7 +1,11 @@
+import WeeklyMoments from "../components/gallery/WeeklyMoments";
+import PhoneFeed from "../components/gallery/PhoneFeed";
+import { usePhoneLayout } from "../hooks/usePhoneLayout";
+import { useRandomPhoto } from "../hooks/useRandomPhoto";
 import { useState, useLayoutEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowUpRight, ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowUpRight, ArrowLeft, ArrowRight, Shuffle } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useJournal } from "../context/Journal";
@@ -23,10 +27,12 @@ export function Heading({ children, to, label }) {
   );
 }
 export default function Home() {
-  const { visible } = useJournal(),
+  const phone = usePhoneLayout();
+  const { visible, open } = useJournal(),
     [i, set] = useState(0),
-    [r, random] = useState(() => Math.floor(Math.random() * visible.length));
+    [r, random] = useRandomPhoto(visible);
   useLayoutEffect(() => {
+    if (!visible.length) return;
     let mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion:no-preference)", () => {
       gsap.to(".scene", {
@@ -39,23 +45,40 @@ export default function Home() {
           scrub: true,
         },
       });
-      gsap.utils
-        .toArray(".heading,.album")
-        .forEach((el) =>
-          gsap.from(el, {
-            y: 25,
-            opacity: 0,
-            duration: 0.7,
-            scrollTrigger: { trigger: el, start: "top 98%", once: true },
-          }),
-        );
+      gsap.utils.toArray(".heading,.album").forEach((el) =>
+        gsap.from(el, {
+          y: 25,
+          opacity: 0,
+          duration: 0.7,
+          scrollTrigger: { trigger: el, start: "top 98%", once: true },
+        }),
+      );
     });
     return () => mm.revert();
   }, []);
-  if (!visible.length) return <section>No public frames yet.</section>;
+  if (!visible.length)
+    return (
+      <section className="first-frame">
+        <small className="eyebrow">A personal photo journal</small>
+        <h1>
+          Life through
+          <br />
+          <i>
+            my lens<span>.</span>
+          </i>
+        </h1>
+        <p>No frames yet. Your story starts with the first photograph.</p>
+        <Link className="primary" to="/studio/upload">
+          Upload photograph <ArrowUpRight size={19} />
+        </Link>
+      </section>
+    );
   const featured = visible.filter((x) => x.featured),
     slides = featured.length ? featured : visible,
+    recentStart =
+      phone && visible.length > 2 && visible[0].id === slides[0].id ? 1 : 0,
     p = slides[i],
+    start = Math.min(i, Math.max(0, slides.length - 3)),
     n = slides.length;
   return (
     <>
@@ -85,50 +108,83 @@ export default function Home() {
           </Link>
         </div>
         <div className="row base">
-          <small>
-            <b>Frame {number(p)}</b> <span /> {date(p)}
-          </small>
-          <div className="actions">
+          <button
+            className="hero-credit"
+            aria-label={"View " + p.title}
+            onClick={() => open({ id: p.id, list: slides })}
+          >
             <small>
-              {String(i + 1).padStart(2, "0")}　/　{String(n).padStart(2, "0")}
+              <b>Frame {number(p)}</b> <span /> {date(p)}
             </small>
-            <button
-              aria-label="Previous frame"
-              onClick={() => set((i + n - 1) % n)}
-            >
-              <ArrowLeft />
-            </button>
-            <button aria-label="Next frame" onClick={() => set((i + 1) % n)}>
-              <ArrowRight />
-            </button>
-          </div>
+            <strong>
+              {p.title} <ArrowUpRight size={16} />
+            </strong>
+          </button>
+          {n > 1 && (
+            <div className="actions">
+              <div className="slide-prints">
+                {slides.slice(start, start + 3).map((frame, j) => (
+                  <button
+                    key={frame.id}
+                    aria-label={"Show " + frame.title}
+                    aria-pressed={frame === p}
+                    onClick={() => set(start + j)}
+                  >
+                    <Pic p={frame} />
+                  </button>
+                ))}
+              </div>
+              <small>
+                {String(i + 1).padStart(2, "0")}　/　
+                {String(n).padStart(2, "0")}
+              </small>
+              <button
+                aria-label="Previous frame"
+                onClick={() => set((i + n - 1) % n)}
+              >
+                <ArrowLeft />
+              </button>
+              <button aria-label="Next frame" onClick={() => set((i + 1) % n)}>
+                <ArrowRight />
+              </button>
+            </div>
+          )}
         </div>
       </div>
-      <section>
+      <section className="recent-section">
         <Heading to="/gallery" label="View archive">
           Recently Captured
         </Heading>
-        <div className="recent">
-          {visible.slice(0, 3).map((x) => (
-            <Tile key={x.id} p={x} list={visible} />
-          ))}
-        </div>
+        {phone ? (
+          <PhoneFeed
+            items={visible.slice(recentStart, recentStart + 6)}
+            list={visible}
+          />
+        ) : (
+          <div className="recent">
+            {visible.slice(0, 3).map((x) => (
+              <Tile key={x.id} p={x} list={visible} />
+            ))}
+          </div>
+        )}
       </section>
+      <WeeklyMoments />
       <Collections preview />
       <FilmRoll preview />
       <section className="surprise">
         <div>
-          <h2>A Moment at Random.</h2>
+          <h2>
+            A Moment
+            <br />
+            <i>at Random.</i>
+          </h2>
           <button
             className="primary"
-            onClick={() =>
-              random(
-                (r + 1 + Math.floor(Math.random() * (visible.length - 1))) %
-                  visible.length,
-              )
-            }
+            onClick={random}
+            disabled={visible.length < 2}
           >
-            Another Frame
+            {" "}
+            Another Frame <Shuffle size={16} />
           </button>
         </div>
         <motion.div

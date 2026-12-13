@@ -1,0 +1,5 @@
+raw/
+public/
+src/data/
+.env*
+dist/

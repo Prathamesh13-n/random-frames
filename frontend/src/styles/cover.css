@@ -1,0 +1,305 @@
+.journal-cover {
+  display: grid;
+  min-height: 100svh;
+  grid-template-columns: 55% 45%;
+  background: var(--bg);
+  color: var(--fg);
+}
+.cover-print {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #fff9eb;
+  background: #292523;
+  padding: clamp(28px, 4.2vw, 84px);
+}
+.cover-print .logo {
+  font-size: clamp(23px, 2.2vw, 36px);
+}
+.cover-art,
+.cover-print:after,
+.cover-print:before {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  pointer-events: none;
+}
+.cover-art {
+  object-fit: cover;
+  object-position: 53% center;
+  z-index: -3;
+}
+.cover-print:after {
+  content: "";
+  z-index: -2;
+  background: linear-gradient(
+    to bottom,
+    #130f0b70,
+    transparent 32%,
+    transparent 60%,
+    #110e0ad9
+  );
+}
+.cover-print:before {
+  content: "";
+  z-index: -1;
+  background: url(/grain.svg);
+  opacity: 0.1;
+}
+.print-info,
+.sheet-head,
+.sheet-end,
+.arrows,
+.arrows button,
+.sheet-head button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.print-info {
+  align-items: flex-end;
+  gap: 12px;
+}
+.print-caption small {
+  color: #fff2dd;
+  letter-spacing: 0.16em;
+}
+.print-caption h2 {
+  margin: 6px 0;
+  font-size: clamp(38px, 3.5vw, 68px);
+  font-style: italic;
+}
+.print-caption > span {
+  font-size: 13px;
+  opacity: 0.88;
+}
+.arrows {
+  gap: 10px;
+}
+.arrows button {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid #fff7;
+  justify-content: center;
+}
+.arrows button:hover {
+  background: #fff2;
+  color: inherit;
+  border-color: #fff;
+}
+.cover-sheet {
+  padding: clamp(28px, 4.2vw, 84px) clamp(32px, 6vw, 160px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  min-width: 0;
+}
+.sheet-head button {
+  width: 40px;
+  height: 40px;
+  justify-content: center;
+  margin-right: -10px;
+}
+.sheet-head small,
+.sheet-end small {
+  letter-spacing: 0.12em;
+  font-size: 10px;
+}
+.sheet-end {
+  gap: 20px;
+}
+.sheet-end span {
+  height: 1px;
+  background: color-mix(in srgb, var(--muted) 36%, transparent);
+  flex: 1;
+}
+.cover-copy {
+  width: 100%;
+  max-width: 540px;
+  align-self: center;
+}
+.cover-copy .eyebrow {
+  color: var(--tan);
+  font-size: clamp(10px, 0.8vw, 13px);
+  gap: 14px;
+  letter-spacing: 0.17em;
+}
+.cover-copy .eyebrow:before {
+  width: 32px;
+}
+.cover-copy h1 {
+  font-size: clamp(52px, 5.52vw, 94px);
+  letter-spacing: -0.054em;
+  line-height: 1.03;
+  margin: 26px 0;
+}
+.cover-copy i {
+  font-style: italic;
+}
+.cover-copy i span {
+  color: var(--rust);
+}
+.cover-intro {
+  color: color-mix(in srgb, var(--fg) 78%, var(--bg));
+  font-size: clamp(15px, 1.13vw, 20px);
+  max-width: 30ch;
+  line-height: 1.7;
+}
+.cover-copy > .primary {
+  margin-top: 30px;
+  gap: 42px;
+  padding: 15px 23px;
+}
+.cover-copy .primary svg {
+  transition: transform 0.25s;
+}
+.cover-copy .primary:hover svg {
+  transform: translateX(3px);
+}
+.setup {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.setup summary {
+  cursor: pointer;
+  width: fit-content;
+}
+.setup summary:hover {
+  color: var(--fg);
+}
+.setup p {
+  margin-top: 8px;
+  max-width: 42ch;
+  overflow-wrap: anywhere;
+}
+.cover-sheet .login {
+  max-width: none;
+  gap: 0;
+  margin-top: 36px;
+}
+.login label {
+  font-size: 13px;
+}
+.login input:not([type="checkbox"]) {
+  padding: 13px 16px;
+  width: 100%;
+  border-color: color-mix(in srgb, var(--fg) 24%, transparent);
+  margin: 7px 0 20px;
+  border-radius: 2px;
+  font-size: 16px;
+}
+.login input:focus {
+  outline: 1px solid var(--tan);
+}
+.login .password-input {
+  position: relative;
+}
+.login .password-input input {
+  padding-right: 50px;
+}
+.password-input button {
+  position: absolute;
+  right: 2px;
+  top: 10px;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+.login .primary {
+  margin: 10px 0 0;
+  justify-content: space-between;
+}
+.login [role="alert"] {
+  margin-top: 18px;
+  color: var(--tan);
+}
+@media (max-width: 1000px) {
+  .journal-cover {
+    grid-template-columns: 49% 51%;
+  }
+  .cover-sheet {
+    padding-inline: 5vw;
+  }
+  .cover-copy h1 {
+    font-size: 6.55vw;
+  }
+  .print-caption h2 {
+    font-size: 36px;
+  }
+}
+@media (max-width: 740px) {
+  .journal-cover {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .cover-print {
+    height: clamp(254px, 39svh, 410px);
+    padding: 24px 7vw;
+  }
+  .cover-print .logo {
+    font-size: 22px;
+  }
+  .cover-art {
+    object-position: 50% 55%;
+  }
+  .arrows button {
+    width: 41px;
+    height: 41px;
+  }
+  .print-caption h2 {
+    font-size: 30px;
+    margin: 4px 0;
+  }
+  .print-caption > span {
+    display: none;
+  }
+  .cover-sheet {
+    padding: clamp(32px, 5svh, 52px) 7vw 28px;
+    gap: 32px;
+    flex: 1;
+    justify-content: center;
+  }
+  .sheet-head {
+    position: absolute;
+    right: 7vw;
+    top: 20px;
+    color: #fff;
+  }
+  .sheet-head small {
+    display: none;
+  }
+  .cover-copy h1 {
+    font-size: clamp(46px, 12.6vw, 68px);
+    margin: 17px 0 18px;
+  }
+  .cover-copy .eyebrow {
+    font-size: 10px;
+  }
+  .cover-copy > .primary {
+    width: 100%;
+    justify-content: space-between;
+    margin-top: 22px;
+  }
+  .setup {
+    margin-top: 16px;
+  }
+  .sheet-end {
+    max-width: 540px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .cover-sheet .login {
+    margin-top: 24px;
+  }
+}

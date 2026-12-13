@@ -1,6 +1,6 @@
 import { useJournal } from "../../context/Journal";
 import { motion } from "framer-motion";
-export const number = (p) => String(p.id).padStart(3, "0");
+export const number = (p) => String(p.frame_number).padStart(3, "0");
 export const date = (p) =>
   p.date
     ? new Date(p.date + "T12:00").toLocaleDateString("en-GB", {
@@ -9,28 +9,10 @@ export const date = (p) =>
         year: "numeric",
       })
     : "Undated";
+import { ArrowUpRight, Heart } from "lucide-react";
+import PrivateImage from "./PrivateImage";
 export function Pic({ p, big = false }) {
-  const full = typeof p.asset === "string" ? "/" + p.asset + ".webp" : "/" + p.asset + "-1920.webp";
-  const width = typeof p.asset === "string" ? p.dims[0] : 1920;
-  return (
-    <img
-      loading={big ? "eager" : "lazy"}
-      width={p.dims[0]}
-      height={p.dims[1]}
-      alt={p.title + " — " + p.description}
-      src={p.url || full}
-      srcSet={
-        p.url
-          ? undefined
-          : "/" + p.asset + "-640.webp 640w, " + full + " " + width + "w"
-      }
-      sizes={big ? "100vw" : "(max-width:700px) 95vw, 40vw"}
-      onError={(e) => {
-        e.currentTarget.removeAttribute("srcset");
-        e.currentTarget.src = "/fallback.svg";
-      }}
-    />
-  );
+  return <PrivateImage key={p.id} p={p} big={big} />;
 }
 export function Tile({ p, list }) {
   const { open, album } = useJournal();
@@ -44,9 +26,15 @@ export function Tile({ p, list }) {
     >
       <div className="crop">
         <Pic p={p} />
+        <span className="tile-open">
+          <ArrowUpRight size={20} />
+        </span>
       </div>
       <small>
-        Frame {number(p)} · {album(p)}
+        Frame {number(p)} · {album(p)}{" "}
+        {p.favorite && (
+          <Heart aria-label="Favourite" fill="currentColor" size={12} />
+        )}
       </small>
       <div className="flex justify-between items-baseline gap-2 flex-wrap">
         <h3>{p.title}</h3>

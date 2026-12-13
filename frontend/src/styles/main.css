@@ -171,7 +171,7 @@ nav .active:after {
   min-height: 40px;
 }
 .random,
-.base button {
+.base .actions > button {
   border: 1px solid #aaa9;
   border-radius: 32px;
   gap: 10px;
@@ -179,7 +179,7 @@ nav .active:after {
   padding: 0 18px;
 }
 .over .random,
-.base button {
+.base .actions > button {
   border-color: #fff7;
 }
 .actions > button:nth-child(2) svg {
@@ -314,13 +314,13 @@ em {
   height: 1px;
   background: #fff6;
 }
-.base button {
+.base .actions > button {
   padding: 0;
   width: 46px;
   height: 46px;
   justify-content: center;
 }
-.base button:hover,
+.base .actions > button:hover,
 .random:hover {
   background: #ffffff20;
 }
@@ -471,10 +471,7 @@ select,
   margin-top: 36px;
   gap: 20px;
 }
-.login .primary {
-  justify-content: center;
-  margin: 0;
-}
+
 .editor {
   padding-block: 28px;
 }
@@ -643,30 +640,19 @@ dialog button {
   .base .actions small {
     display: none;
   }
-  .hero {
-    height: 92svh;
-    min-height: 590px;
-    padding-top: 10px;
-  }
-  .copy h1 {
-    font-size: 14vw;
-    margin: 22px 0;
-  }
-  .copy p {
-    max-width: 290px;
-  }
+
   .eyebrow,
   small {
     font-size: 10px;
   }
   .base small {
-    gap: 6px;
-    display: grid;
+    gap: 8px;
+    font-size: 9px;
   }
   .base span {
-    display: none;
+    width: 12px;
   }
-  .base button {
+  .base .actions > button {
     width: 42px;
     height: 42px;
   }
@@ -678,9 +664,7 @@ dialog button {
     flex-wrap: wrap;
     gap: 10px;
   }
-  .recent,
   .albums,
-  .uniform,
   .surprise,
   .about,
   .editor {
@@ -688,17 +672,13 @@ dialog button {
     grid-template-columns: 1fr;
     gap: 18px;
   }
-  .recent button:nth-child(2) {
-    margin: 0 0 32px;
-  }
+
   .album {
     grid-column: 1 !important;
     padding: 25px;
     height: 72vw;
   }
-  .gallery:not(.uniform) {
-    columns: 1;
-  }
+
   .tools,
   .manage {
     gap: 10px;
@@ -737,11 +717,7 @@ dialog button {
     gap: 4px;
   }
 }
-@media (max-width: 750px) {
-  .hero:after {
-    background: linear-gradient(#180e0870, #21120952, #100d0a99);
-  }
-}
+
 @media (max-width: 370px) {
   header .actions {
     gap: 9px;
@@ -756,14 +732,5 @@ dialog button {
   *:after {
     transition: none !important;
     animation: none !important;
-  }
-}
-
-@media (max-width: 750px) and (min-height: 720px) {
-  .hero .copy {
-    transform: translateY(-9svh);
-  }
-  .hero .primary {
-    margin-top: 18px;
   }
 }

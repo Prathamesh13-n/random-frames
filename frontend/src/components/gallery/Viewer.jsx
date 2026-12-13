@@ -3,11 +3,13 @@ import { Pic, date, number } from "./Photo";
 import { motion } from "framer-motion";
 import { X, Heart, ArrowLeft, ArrowRight, ZoomIn, ZoomOut } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
+import { message } from "../../lib/supabase";
 export default function Viewer() {
   const { view, photos, open, update, album } = useJournal(),
     [zoom, set] = useState(false),
     dialog = useRef(),
     start = useRef();
+  const [issue, warn] = useState("");
   const p = photos.find((x) => x.id === view?.id);
   function move(n) {
     let { list, id } = view;
@@ -50,7 +52,14 @@ export default function Viewer() {
           <button
             aria-label="Favourite"
             aria-pressed={p.favorite}
-            onClick={() => update(p.id, { favorite: !p.favorite })}
+            onClick={async () => {
+              warn("");
+              try {
+                await update(p.id, { favorite: !p.favorite });
+              } catch (e) {
+                warn(message(e));
+              }
+            }}
           >
             <Heart fill={p.favorite ? "currentColor" : "none"} />
           </button>
@@ -84,6 +93,7 @@ export default function Viewer() {
           <ArrowLeft />
         </button>
         <div className="text-center">
+          {issue && <p role="alert">{issue}</p>}
           <h3>{p.title}</h3>
           {p.description}
           <small className="block">
